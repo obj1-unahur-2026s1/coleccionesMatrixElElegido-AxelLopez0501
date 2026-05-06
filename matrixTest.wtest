@@ -1,9 +1,72 @@
+import personajes.*
+import nave.*
 
+describe "grupo de test personajes" {
 
-describe "group of tests " {
-
-  test "test 01" {
-    assert.equals(100, 50+50)
+  test "vitalidad inicial neo (10)" {
+    assert.equals(10, neo.getVitalidad())
+  }
+  test "vitalidad inicial morfeo (8)" {
+    assert.equals(8, morfeo.getVitalidad())
+  }
+  test "vitalidad inicial trinity (0)" {
+    assert.equals(0, trinity.getVitalidad())
   }
 
+  test "neo salta, su vitalidad pasa a ser 5" {
+    neo.saltar()
+    assert.equals(5, neo.getVitalidad())
+  }
+  test "morfeo salta, su vitalidad pasa a ser 7" {
+    morfeo.saltar()
+    assert.equals(7, morfeo.getVitalidad())
+  }
+
+  test "neo es el elegido" {
+    assert.that(neo.esElElegido())
+  }
+  test "morfeo no es el elegido" {
+    assert.notThat(morfeo.esElElegido())
+  }
+  test "trinity no es el elegido" {
+    assert.notThat(trinity.esElElegido())
+  }
+}
+
+describe "Grupo de test nave" {
+  test "pasajeros inicialmente tiene a los 3 personajes" {
+    assert.equals([neo,morfeo,trinity], nave.getPasajeros())
+  }
+  test "Se baja neo, los pasajeros son morfeo y trinity" {
+    neo.bajarseDeLaNave()
+    assert.equals([morfeo,trinity], nave.getPasajeros())
+  }
+  test "Inicialmente el pasajero con mayor vitalidad es neo" {
+    assert.equals(neo, nave.pasajeroConMayorVit())
+  }
+  test "Inicialmente el pasajero con menor vitalidad es trinity" {
+    assert.equals(trinity, nave.pasajeroConMenorVit())
+  }
+  test "Inicialmente esta el elegido en la nave" {
+    assert.that(nave.estaElElegido())
+  }
+  test "Si se baja neo no está el elegido en la nave"{
+    nave.bajarPasajero(neo)
+    assert.notThat(nave.estaElElegido())
+  }
+  test "Inicialmente no está equilibrada la nave" {
+    assert.notThat(nave.estaEquilibrada())
+  }
+  test "Si se baja trinity está equilibrada la nave" {
+    trinity.bajarseDeLaNave()
+    assert.that(nave.estaEquilibrada())
+  }
+  test "Si la nave choca no hay pasajeros" {
+    nave.chocar()
+    assert.that(nave.getPasajeros().isEmpty())
+  }
+  test "Si la nave acelera morfeo va a tener 7 de vitalidad" {
+    nave.acelerar()
+    assert.equals(7, morfeo.getVitalidad())
+  }
 }
